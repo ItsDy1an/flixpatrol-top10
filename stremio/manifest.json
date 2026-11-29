@@ -1,0 +1,29 @@
+
+{
+  "id": "com.flixpatrol.ireland.top10",
+  "version": "1.0.0",
+  "name": "FlixPatrol Ireland Top 10",
+  "description": "Netflix Ireland Top 10 Movies and Series, updated automatically.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "movie",
+    "series"
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "netflix-ireland-movies",
+      "name": "Netflix Ireland Top 10 Movies"
+    },
+    {
+      "type": "series",
+      "id": "netflix-ireland-series",
+      "name": "Netflix Ireland Top 10 Series"
+    }
+  ],
+  "idPrefixes": [
+    "tt"
+  ]
+}
