@@ -1,0 +1,53 @@
+
+name: Update Netflix Ireland Top 10
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Inject MDBList API key securely
+        env:
+          MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'config/default.json';
+          const key = process.env.MDBLIST_API_KEY;
+
+          if (!key) {
+            throw new Error('MDBLIST_API_KEY secret is missing.');
+          }
+
+          const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+          config.Target.type = 'mdblist';
+          config.Target.apiKey = key;
+
+          fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
+
+          console.log('MDBList API key injected securely.');
+          NODE
+
+      - name: Update lists
+        run: npm start
