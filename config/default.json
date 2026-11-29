@@ -2,11 +2,11 @@
   "FlixPatrolTop10": [
     {
       "platform": "netflix",
-      "location": "world",
+      "location": "ireland",
       "fallback": false,
-      "privacy": "private",
+      "privacy": "public",
       "limit": 10,
-      "name": "Netflix Top 10 Movies",
+      "name": "Netflix Ireland Top 10 Movies",
       "type": "movies",
       "normalizeName": false
     },
@@ -22,14 +22,14 @@
     },
     {
       "platform": "netflix",
-      "location": "united-states",
+      "location": "ireland",
       "fallback": false,
-      "privacy": "private",
+      "privacy": "public",
       "limit": 10,
-      "name": "Netflix Top 10 Kids",
+      "name": "Netflix Ireland Top 10 Shows",
       "normalizeName": false,
-      "type": "both",
-      "kids": true
+      "type": "shows",
+      "kids": false
     }
   ],
   "FlixPatrolPopular": [
